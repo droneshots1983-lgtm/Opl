@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Kip&Kin · Book Direct · Arugam Bay</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Jost:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+, ::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+:root {
+  --bamboo:    #2f3a2f;
+  --bamboo-dk: #263126;
+  --bamboo-lt: #425242;
+  --pink:      #b88b6a;
+  --tunis:     #a97a44;
+  --tunis-dk:  #8a6338;
+  --gold:      #c49a55;
+  --coal:      #8c7a63;
+  --lilly:     #f6efe6;
+  --lilly-dk:  #e7dac8;
+  --minerva:   #8a9b6e;
+  --floor:     #6a5743;
+  --floor-lt:  #7d6a54;
+  --egg:       #e6d9c8;
+  --bg:        #18201c;
+  --bg2:       #111814;
+  --white:     #ffffff;
+  --txt:       #f3eadf;
+  --txt-m:     #d9cbbb;
+  --txt-d:     #b7aa99;
+  --border:    rgba(255,244,230,0.10);
+  --border2:   rgba(196,154,85,0.20);
+}
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'Jost', sans-serif;
+  font-weight: 400;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/ ── TEXTURE ── /
+body::after {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:999;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+}
+/ HERO /
+.hero {
+  position: relative;
+  min-height: 72svh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #202a24 0%, #18201c 100%);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,244,230,0.10);
+}
+.hero-bg {
+  position: absolute; inset:0;
+  width:100%; height:100%;
+  pointer-events: none;
+}
+.hero-body {
+  position: relative; z-index:10;
+  flex:1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 54px 24px 34px;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.loc-chip {
+  display: inline-flex; align-items:center; gap:6px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,244,230,0.12);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.16em; text-transform:uppercase;
+  color: rgba(243,234,223,0.92);
+  margin-bottom: 22px;
+}
+.loc-dot { width:5px; height:5px; border-radius:50%; background:var(--gold); box-shadow:0 0 5px var(--gold); }
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 11vw, 5rem);
+  font-weight: 700;
+  color: #fffaf2;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.hero-name em { font-style: italic; color: var(--gold); }
+.hero-tagline {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.22em; text-transform:uppercase;
+  color: #d9cbbb;
+  margin-bottom: 22px;
+  opacity: 0.92;
+}
+.dist-pill {
+  display: inline-flex; align-items:center; gap:10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,244,230,0.12);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  text-align:left;
+  max-width: 480px;
+}
+.dist-pill-main {
+  font-family: 'Jost', sans-serif; font-size:0.92rem; font-weight:600;
+  color: #fffaf2; letter-spacing:0.01em;
+}
+.dist-pill-sub {
+  font-family: 'DM Mono', monospace; font-size:0.62rem;
+  color: rgba(217,203,187,0.88); opacity:1; margin-top:3px; letter-spacing:0.04em;
+}
+.scroll-hint {
+  position:absolute; bottom:16px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  opacity:0.28; animation:bob 2.2s ease-in-out infinite; z-index:10;
+}
+@keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+.scroll-hint span { font-family:'DM Mono',monospace; font-size:0.48rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--egg); }
+.wrap { max-width:480px; margin:0 auto; padding:0 18px; }
+.sec { padding:52px 0 0; }
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.56rem; letter-spacing:0.26em; text-transform:uppercase;
+  color: var(--tunis); margin-bottom:6px;
+  display:flex; align-items:center; gap:10px;
+}
+.eyebrow::before { content:''; width:24px; height:1px; background:rgba(184,92,56,0.3); flex-shrink:0; }
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight:700;
+  color: var(--txt); line-height:1.1; margin-bottom:20px;
+}
+.sec-title em { font-style:italic; color:#f1e3cf; }
+.why-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px; }
+.why-card {
+  background: #1c2520;
+  border: 1px solid var(--border);
+  border-radius:2px;
+  padding: 18px 15px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.28);
+}
+.why-icon { font-size:1.4rem; margin-bottom:9px; display:block; }
+.why-title {
+  font-family:'Jost',sans-serif; font-size:0.78rem; font-weight:600;
+  color:#f6efe6; letter-spacing:0.02em; margin-bottom:4px;
+}
+.why-desc { font-size:0.65rem; color:#e5d8ca; line-height:1.6; }
+.floor-header {
+  display: flex; align-items:center; gap:10px;
+  margin-bottom: 10px; margin-top:18px;
+}
+.floor-label {
+  font-family:'DM Mono',monospace; font-size:0.58rem; font-weight:500;
+  letter-spacing:0.16em; text-transform:uppercase;
+  padding: 4px 12px; border-radius:2px;
+}
+.floor-label.ground { background:rgba(196,154,85,0.18); color:#f6efe6; }
+.floor-label.upper  { background:rgba(169,122,68,0.18); color:#f6efe6; }
+.floor-line { flex:1; height:1px; background:var(--border); }
+.floor-count {
+  font-family:'DM Mono',monospace; font-size:0.55rem;
+  color:#d8cbbd; white-space:nowrap;
+}
+.room-row { display:flex; flex-direction:column; gap:8px; margin-bottom:6px; }
+.room-card {
+  background: #1c2520;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(0,0,0,0.24);
+  display:flex;
+}
+.room-color-bar { width:4px; flex-shrink:0; }
+.room-color-bar.mixed  { background:var(--bamboo); }
+.room-color-bar.female { background:var(--pink); }
+.room-color-bar.large  { background:var(--tunis); }
+.room-content { padding:14px 15px; flex:1; }
+.room-top { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.room-name {
+  font-family:'Jost',sans-serif; font-size:0.85rem; font-weight:600;
+  color:#f6efe6; letter-spacing:0.02em;
+}
+.room-badge {
+  font-family:'DM Mono',monospace; font-size:0.55rem; font-weight:500;
+  padding:2px 8px; border-radius:2px; white-space:nowrap;
+  flex-shrink:0;
+}
+.badge-mixed  { background:rgba(111,138,87,0.22); color:#f6efe6; }
+.badge-female { background:rgba(184,139,106,0.22); color:#fff3e8; }
+.badge-large  { background:rgba(169,122,68,0.22); color:#fff3e8; }
+.room-detail { font-size:0.65rem; color:#e5d8ca; line-height:1.6; }
+.room-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+.chip {
+  font-size:0.58rem; padding:2px 8px; border-radius:2px;
+  font-family:'DM Mono',monospace; letter-spacing:0.04em;
+  color:#f6efe6;
+}
+.chip-green  { background:rgba(111,138,87,0.22); border:1px solid rgba(196,154,85,0.22); }
+.chip-sand   { background:rgba(196,154,85,0.18); border:1px solid rgba(196,154,85,0.28); }
+.chip-tunis  { background:rgba(169,122,68,0.20); border:1px solid rgba(196,154,85,0.24); }
+.booking-sec {
+  background: var(--bg2);
+  margin-top: 52px;
+  padding: 34px 18px 40px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.booking-inner { max-width:480px; margin:0 auto; }
+.booking-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem; font-weight:700; color:#f8f1e8;
+  line-height:1.1; margin-bottom:4px; text-align:center;
+}
+.booking-title em { font-style:italic; color:var(--gold); }
+.booking-sub {
+  font-family:'DM Mono',monospace; font-size:0.55rem;
+  color:#ddd0c2; text-align:center; letter-spacing:0.12em;
+  margin-bottom:26px; text-transform:uppercase;
+}
+.form { display:flex; flex-direction:column; gap:10px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.field { display:flex; flex-direction:column; gap:5px; }
+.field label {
+  font-family:'DM Mono',monospace; font-size:0.54rem; letter-spacing:0.16em;
+  text-transform:uppercase; color:#d8cbbd;
+}
+input, select, textarea {
+  width:100%;
+  background:#202924;
+  border:1px solid rgba(255,244,230,0.12);
+  border-radius:2px;
+  color:#f6efe6;
+  padding:13px 12px;
+  font-family:'Jost',sans-serif;
+  font-size:0.92rem;
+  outline:none;
+}
+input::placeholder, textarea::placeholder { color:#cbbbaa; }
+.field select option { background:var(--floor-lt); color:var(--lilly); }
+.field textarea { resize:none; height:78px; }
+.submit-btn {
+  display:flex; align-items:center; justify-content:center; gap:11px;
+  background: linear-gradient(180deg,#c49a55 0%, #a97a44 100%);
+  border:none; border-radius:2px;
+  padding:16px 22px; width:100%; cursor:pointer;
+  font-family:'Jost',sans-serif; font-size:0.85rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase; color:#1a140f;
+  box-shadow: 0 10px 28px rgba(196,154,85,0.26);
+  transition:transform 0.15s, box-shadow 0.15s; margin-top:4px;
+}
+.submit-btn:hover { transform:translateY(-2px); box-shadow:0 14px 34px rgba(196,154,85,0.30); }
+.submit-btn:active { transform:translateY(0); }
+.form-note {
+  font-family:'DM Mono',monospace; font-size:0.52rem; color:#ddd0c2;
+  text-align:center; margin-top:8px; letter-spacing:0.08em;
+}.contact-strip {
+  background: var(--bg2);
+  border-top:1px solid var(--border);
+  padding:16px 18px;
+}
+.contact-inner { max-width:480px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; }
+.c-chip {
+  display:flex; align-items:center; gap:7px;
+  background:#1c2520; border:1px solid var(--border);
+  border-radius:2px; padding:8px 14px;
+  font-family:'Jost',sans-serif; font-size:0.75rem; color:#f6efe6;
+}
+.bk-hero, .smoothie-card, .tea-bar, .amen-block, .contact-card {
+  background:#1c2520;
+  border:1px solid rgba(255,244,230,0.12);
+  box-shadow:0 12px 28px rgba(0,0,0,0.24);
+  border-radius:2px;
+}
+.bk-hero { padding:16px; margin-bottom:12px; }
+.bk-badge {
+  background: rgba(196,154,85,0.18);
+  color: #f8f1e8;
+  border: 1px solid rgba(196,154,85,0.24);
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:2px;
+  font-size:0.7rem;
+  margin-bottom:10px;
+}
+.bk-title, .smoothie-title, .tea-text-main, .amen-head-title { color:#fff4e8; }
+.bk-items { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.bk-item, .smoothie-desc, .smoothie-tag, .tea-text-sub { color:#e4d8ca; }
+.smoothie-card { display:flex; gap:12px; padding:16px; margin-bottom:12px; }
+.smoothie-icon { font-size:1.6rem; }
+.smoothie-title { font-size:1rem; font-weight:600; margin-bottom:6px; }
+.smoothie-desc { font-size:0.9rem; line-height:1.6; margin-bottom:8px; }
+.smoothie-tag { font-size:0.76rem; }
+.tea-bar { display:flex; gap:12px; padding:16px; margin-bottom:12px; }
+.amen-block { margin-bottom:14px; overflow:hidden; }
+.amen-head {
+  display:flex; align-items:center; gap:10px;
+  padding:12px 14px;
+}
+.amen-body {
+  background:#202924;
+  padding:14px;
+  display:flex; flex-wrap:wrap; gap:8px;
+}
+.amen-chip {
+  color:#f6efe6;
+  font-weight:600;
+  padding:7px 10px;
+  border-radius:2px;
+  font-size:0.76rem;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.amen-chip.free {
+  background: rgba(111,138,87,0.22);
+  border: 1px solid rgba(196,154,85,0.20);
+}
+.amen-chip.paid {
+  background: rgba(169,122,68,0.22);
+  border: 1px solid rgba(196,154,85,0.22);
+}
+.footer {
+  padding:30px 18px 50px;
+  color:#cdbdab;
+  text-align:center;
+  font-size:0.8rem;
+}
+html { font-size: 108%; }
+body { font-size: 1.04rem; }
+.eyebrow { font-size: 0.78rem !important; letter-spacing: 0.18em; }
+.sec-title, .why-title, .booking-title { font-size: clamp(1.95rem, 4.8vw, 3.1rem) !important; line-height: 1.08 !important; }
+.room-name, .bk-title, .smoothie-title, .tea-text-main { font-size: 1.08rem !important; }
+.room-detail, .floor-count, .booking-sub, .form-note, .dist-pill-sub, .smoothie-desc, .smoothie-tag, .tea-text-sub, .bk-item {
+  font-size: 0.98rem !important; line-height: 1.55 !important;
+}
+.amen-chip, .chip, .room-badge, .floor-label, .bk-badge { font-size: 0.92rem !important; }
+input, select, textarea, button { font-size: 1rem !important; }
+@media (max-width: 640px) {
+  .form-row { grid-template-columns:1fr; }
+  .why-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="hero-body">
+    <div class="loc-chip"><div class="loc-dot"></div>Arugam Bay · Eastern Sri Lanka</div>
+    <div class="hero-name">Kip<em>&</em>Kin</div>
+    <div class="hero-tagline">Bunk. Bond</div>
+    <div class="dist-pill">
+      <div style="font-size:1.1rem">📍</div>
+      <div>
+        <div class="dist-pill-main">300m from Arugam Bay Strip</div>
+        <div class="dist-pill-sub">5 min walk · Doorstep of Main Point surf</div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Discover</span>
+      <div style="color:var(--egg);font-size:0.9rem">↓</div>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="sec">
+    <div class="eyebrow">Why Book Direct</div>
+    <div class="sec-title">The Kip<em>&</em>Kin<br>Advantage</div>
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">💰</span>
+        <div class="why-title">Zero Booking Fees</div>
+        <div class="why-desc">No OTA commission. What you pay is exactly what we charge.</div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">⚡</span>
+        <div class="why-title">Instant Confirm</div>
+        <div class="why-desc">WhatsApp reply within minutes. Your bunk secured fast.</div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🏄</span>
+        <div class="why-title">Local Expertise</div>
+        <div class="why-desc">Best surf times, hidden spots & tuk-tuk tips — direct from us.</div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🤝</span>
+        <div class="why-title">Flexible & Personal</div>
+        <div class="why-desc">Changes handled personally. No bots, no forms, no waiting.</div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="eyebrow">Where You Sleep</div>
+    <div class="sec-title">Our Pod-Based<br><em>Dormitories</em></div>
+    <div class="floor-header">
+      <span class="floor-label ground">Ground Floor</span>
+      <span class="floor-line"></span>
+      <span class="floor-count">3 rooms · 12 beds</span>
+    </div>
+    <div class="room-row">
+      <div class="room-card">
+        <div class="room-color-bar mixed"></div>
+        <div class="room-content">
+          <div class="room-top">
+            <div>
+              <div class="room-name">Thal</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#d8cbbd;letter-spacing:0.1em;margin-top:1px">MIXED POD DORM</div>
+            </div>
+            <span class="room-badge badge-mixed">4 Beds · Mixed</span>
+          </div>
+          <div class="room-detail">Ground floor · Pod-style beds · Ideal for solo travellers and small groups</div>
+          <div class="room-chips">
+            <span class="chip chip-green">24/7 AC</span>
+            <span class="chip chip-sand">Pod Style</span>
+            <span class="chip chip-sand">Personal Locker</span>
+            <span class="chip chip-sand">Ground Floor</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-color-bar female"></div>
+        <div class="room-content">
+          <div class="room-top">
+            <div>
+              <div class="room-name">Sippi</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#d8cbbd;letter-spacing:0.1em;margin-top:1px">FEMALE POD DORM</div>
+            </div>
+            <span class="room-badge badge-female">4 Beds · Female</span>
+          </div>
+          <div class="room-detail">Ground floor · Pod-style beds · A quieter setup for women travellers</div>
+          <div class="room-chips">
+            <span class="chip chip-green">24/7 AC</span>
+            <span class="chip chip-sand">Pod Style</span>
+            <span class="chip chip-sand">Personal Locker</span>
+            <span class="chip chip-sand">Ground Floor</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-color-bar mixed"></div>
+        <div class="room-content">
+          <div class="room-top">
+            <div>
+              <div class="room-name">Maalu</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#d8cbbd;letter-spacing:0.1em;margin-top:1px">MIXED POD DORM</div>
+            </div>
+            <span class="room-badge badge-mixed">4 Beds · Mixed</span>
+          </div>
+          <div class="room-detail">Ground floor · Pod-style beds · Easy access and relaxed shared stay</div>
+          <div class="room-chips">
+            <span class="chip chip-green">24/7 AC</span>
+            <span class="chip chip-sand">Pod Style</span>
+            <span class="chip chip-sand">Personal Locker</span>
+            <span class="chip chip-sand">Ground Floor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="floor-header">
+      <span class="floor-label upper">Upper Floor</span>
+      <span class="floor-line"></span>
+      <span class="floor-count">3 rooms · 24 beds</span>
+    </div>
+    <div class="room-row">
+      <div class="room-card">
+        <div class="room-color-bar large"></div>
+        <div class="room-content">
+          <div class="room-top">
+            <div>
+              <div class="room-name">Rala</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#d8cbbd;letter-spacing:0.1em;margin-top:1px">MIXED POD DORM</div>
+            </div>
+            <span class="room-badge badge-large">8 Beds · Mixed</span>
+          </div>
+          <div class="room-detail">Upper floor · Larger social room with pod beds and storage</div>
+          <div class="room-chips">
+            <span class="chip chip-green">24/7 AC</span>
+            <span class="chip chip-sand">Pod Style</span>
+            <span class="chip chip-sand">Personal Locker</span>
+            <span class="chip chip-tunis">Upper Floor</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-color-bar large"></div>
+        <div class="room-content">
+          <div class="room-top">
+            <div>
+              <div class="room-name">Koka</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#d8cbbd;letter-spacing:0.1em;margin-top:1px">MIXED POD DORM</div>
+            </div>
+            <span class="room-badge badge-large">8 Beds · Mixed</span>
+          </div>
+          <div class="room-detail">Upper floor · Spacious pod setup for friends and solo guests</div>
+          <div class="room-chips">
+            <span class="chip chip-green">24/7 AC</span>
+            <span class="chip chip-sand">Pod Style</span>
+            <span class="chip chip-sand">Personal Locker</span>
+            <span class="chip chip-tunis">Upper Floor</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-color-bar large"></div>
+        <div class="room-content">
+          <div class="room-top">
+            <div>
+              <div class="room-name">Mora</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#d8cbbd;letter-spacing:0.1em;margin-top:1px">MIXED POD DORM</div>
+            </div>
+            <span class="room-badge badge-large">8 Beds · Mixed</span>
+          </div>
+          <div class="room-detail">Upper floor · Bright larger dorm with pod beds and cool airflow</div>
+          <div class="room-chips">
+            <span class="chip chip-green">24/7 AC</span>
+            <span class="chip chip-sand">Pod Style</span>
+            <span class="chip chip-sand">Personal Locker</span>
+            <span class="chip chip-tunis">Upper Floor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<section class="booking-sec">
+  <div class="booking-inner">
+    <div class="booking-title">Send a <em>Booking</em><br>Request</div>
+    <div class="booking-sub">Fill the form and tap Send Booking via WhatsApp.</div>
+    <div class="form">
+      <div class="form-row">
+        <div class="field">
+          <label>Your Name</label>
+          <input type="text" id="guestName" placeholder="e.g. Alex">
+        </div>
+        <div class="field">
+          <label>Guests</label>
+          <input type="number" id="guestCount" placeholder="1" min="1" max="36">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Check-in</label>
+          <input type="date" id="checkIn">
+        </div>
+        <div class="field">
+          <label>Check-out</label>
+          <input type="date" id="checkOut">
+        </div>
+      </div>
+      <div class="field">
+        <label>Room Type</label>
+        <select id="roomType">
+          <optgroup label="── Ground Floor · 4 Beds ──">
+            <option value="Thal — Mixed Pod Dorm · 4 bed · Ground Floor">Thal · Mixed · 4 Beds · Ground Floor</option>
+            <option value="Sippi — Female Pod Dorm · 4 bed · Ground Floor">Sippi · Female Only · 4 Beds · Ground Floor</option>
+            <option value="Maalu — Mixed Pod Dorm · 4 bed · Ground Floor">Maalu · Mixed · 4 Beds · Ground Floor</option>
+          </optgroup>
+          <optgroup label="── Upper Floor · 8 Beds ──">
+            <option value="Rala — Mixed Pod Dorm · 8 bed · Upper Floor">Rala · Mixed · 8 Beds · Upper Floor</option>
+            <option value="Koka — Mixed Pod Dorm · 8 bed · Upper Floor">Koka · Mixed · 8 Beds · Upper Floor</option>
+            <option value="Mora — Mixed Pod Dorm · 8 bed · Upper Floor">Mora · Mixed · 8 Beds · Upper Floor</option>
+          </optgroup>
+          <optgroup label="── Packages ──">
+            <option value="Surf Lesson Package">Surf Lesson Package</option>
+            <option value="Safari Tour Package">Safari Tour Package</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field">
+        <label>Special Requests (optional)</label>
+        <textarea id="notes" placeholder="Early check-in, surf lesson, airport transfer, smoothie bowl pre-order…"></textarea>
+      </div>
+      <button type="button" class="submit-btn" id="waBookingBtn">Send Booking via WhatsApp</button>
+      <div class="form-note">Fill the form and tap Send Booking via WhatsApp.</div>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="sec">
+    <div class="eyebrow">Food & Drink</div>
+    <div class="sec-title"><em>Free</em> Breakfast<br>Every Morning</div>
+    <div class="bk-hero">
+      <div class="bk-badge">Included Free with Every Stay</div>
+      <div class="bk-title">American Breakfast</div>
+      <div class="bk-items">
+        <div class="bk-item">🍞 Toast</div>
+        <div class="bk-item">🥚 Eggs</div>
+        <div class="bk-item">🧈 Butter</div>
+        <div class="bk-item">🍓 Jam</div>
+        <div class="bk-item">☕ Tea & Coffee</div>
+      </div>
+    </div>
+    <div class="smoothie-card">
+      <div class="smoothie-icon">🥣</div>
+      <div>
+        <div class="smoothie-title">Best Smoothie Bowls in Town</div>
+        <div class="smoothie-desc">Our signature smoothie bowls are a guest favourite. Pre-order from our menu the evening before and wake up to the best bowl in Arugam Bay — ready when you are.</div>
+        <div class="smoothie-tag">📋 Pre-order & pay the night before · Collect at breakfast</div>
+      </div>
+    </div>
+    <div class="tea-bar">
+      <span style="font-size:1.3rem">☕</span>
+      <div>
+        <div class="tea-text-main">Free Tea & Coffee — All Day Long</div>
+        <div class="tea-text-sub">Guest pantry always stocked · Help yourself anytime</div>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="eyebrow">Hostel Life</div>
+    <div class="sec-title">Everything<br><em>Included</em></div>
+    <div class="amen-block">
+      <div class="amen-head" style="background:var(--bamboo)">
+        <span style="font-size:0.9rem">✅</span>
+        <span class="amen-head-title" style="color:var(--lilly)">Complimentary — Always Free</span>
+      </div>
+      <div class="amen-body">
+        <span class="amen-chip free">🍳 Free Breakfast</span>
+        <span class="amen-chip free">☕ Tea & Coffee All Day</span>
+        <span class="amen-chip free">❄️ 24/7 AC per Room</span>
+        <span class="amen-chip free">📶 Starlink Internet</span>
+        <span class="amen-chip free">🏋️ CrossFit Gym</span>
+        <span class="amen-chip free">🕐 24/7 Reception</span>
+        <span class="amen-chip free">🧊 Guest Pantry</span>
+        <span class="amen-chip free">🔌 Microwave</span>
+        <span class="amen-chip free">🫙 Fridge</span>
+        <span class="amen-chip free">💧 Electric Kettle</span>
+        <span class="amen-chip free">🔒 Personal Locker</span>
+      </div>
+    </div>
+    <div class="amen-block">
+      <div class="amen-head" style="background:var(--tunis)">
+        <span style="font-size:0.9rem">🛺</span>
+        <span class="amen-head-title" style="color:var(--lilly)">Available Services</span>
+      </div>
+      <div class="amen-body">
+        <span class="amen-chip paid">🏄 Surf Lessons</span>
+        <span class="amen-chip paid">🐘 Safari Tours</span>
+        <span class="amen-chip paid">🚕 Airport Transfer</span>
+        <span class="amen-chip paid">🛵 Scooter Help</span>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="eyebrow">Contact</div>
+    <div class="sec-title">Stay in Touch</div>
+    <div class="contact-strip">
+      <div class="contact-inner">
+        <div class="c-chip">📍 Arugam Bay</div>
+        <div class="c-chip">📞 +94 76 987 2222</div>
+        <div class="c-chip">💬 WhatsApp Direct</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer">
+  Kip&Kin Hostel · Arugam Bay · Book direct for the best stay experience
+</div>
+<script>
+(function () {
+  function sendWA() {
+    var nameEl = document.getElementById('guestName');
+    var checkInEl = document.getElementById('checkIn');
+    var checkOutEl = document.getElementById('checkOut');
+    var guestsEl = document.getElementById('guestCount');
+    var roomEl = document.getElementById('roomType');
+    var notesEl = document.getElementById('notes');
+    var name = nameEl ? nameEl.value.trim() : '';
+    var checkIn = checkInEl ? checkInEl.value : '';
+    var checkOut = checkOutEl ? checkOutEl.value : '';
+    var guests = guestsEl ? guestsEl.value : '';
+    var room = roomEl ? roomEl.value : '';
+    var notes = notesEl ? notesEl.value.trim() : '';
+    var nl = String.fromCharCode(10);
+    var parts = [];
+    parts.push('Hi Kip&Kin! I would like to book a stay.');
+    parts.push('');
+    if (name) parts.push('Name: ' + name);
+    if (checkIn) parts.push('Check-in: ' + checkIn);
+    if (checkOut) parts.push('Check-out: ' + checkOut);
+    if (guests) parts.push('Guests: ' + guests);
+    if (room) parts.push('Room Type: ' + room);
+    if (notes) parts.push('Notes: ' + notes);
+    parts.push('');
+    parts.push('Booking direct enquiry.');
+    var msg = parts.join(nl);
+    var url = 'https://api.whatsapp.com/send?phone=94769872222&text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+  }
+  window.sendWA = sendWA;
+  var btn = document.getElementById('waBookingBtn');
+  if (btn) btn.addEventListener('click', sendWA);
+  var today = new Date().toISOString().split('T')[0];
+  var ci = document.getElementById('checkIn');
+  var co = document.getElementById('checkOut');
+  if (ci) ci.min = today;
+  if (co) co.min = today;
+  if (ci) {
+    ci.addEventListener('change', function() {
+      var next = new Date(this.value);
+      if (!isNaN(next.getTime())) {
+        next.setDate(next.getDate() + 1);
+        var nd = next.toISOString().split('T')[0];
+        if (co) {
+          co.min = nd;
+          if (!co.value || co.value < nd) co.value = nd;
+        }
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
